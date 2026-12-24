@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS leads(id INTEGER PRIMARY KEY,name,phone UNIQUE,tg TEXT COLLATE NOCASE UNIQUE,source,profile,checked,city,topic,host UNIQUE);
+CREATE TABLE IF NOT EXISTS queue(url TEXT PRIMARY KEY,city,topic,stamp INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS config(id INTEGER PRIMARY KEY,json);
+CREATE TABLE IF NOT EXISTS surveys(id INTEGER PRIMARY KEY,lead INTEGER,stage TEXT,draft TEXT,reply TEXT,created TEXT);
+CREATE TABLE IF NOT EXISTS searches(city,topic,n DEFAULT 0,PRIMARY KEY(city,topic));
+CREATE TABLE IF NOT EXISTS limits(domain TEXT PRIMARY KEY,until INTEGER);
+CREATE TABLE IF NOT EXISTS orders(url TEXT PRIMARY KEY,title,description,posted INTEGER,price,kind,src);
+CREATE TABLE IF NOT EXISTS feeds(src TEXT PRIMARY KEY,stamp INTEGER,seen INTEGER,error);
+CREATE TABLE IF NOT EXISTS publications(url TEXT PRIMARY KEY,postlink TEXT);
+CREATE INDEX IF NOT EXISTS bylead ON surveys(lead,id);
+CREATE INDEX IF NOT EXISTS queue_by_area ON queue(city,topic,stamp);

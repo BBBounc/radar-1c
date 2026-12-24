@@ -1,3 +1,5 @@
-Telethon==1.42.0
-qrcode==8.2
-beautifulsoup4==4.15.0
+Django>=6.0,<7
+waitress>=3.0.2,<4
+beautifulsoup4>=4.13,<5
+Telethon>=1.42,<2
+qrcode>=8.2,<9

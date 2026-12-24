@@ -3,7 +3,8 @@ $ErrorActionPreference='Stop'
 function emit($o){[Console]::WriteLine(($o|ConvertTo-Json -Compress))}
 function page($url){
  $script:domain=([uri]$url).Host
- Start-Sleep -Seconds 3
+ if($script:previous -eq $script:domain){Start-Sleep -Seconds 3}
+ $script:previous=$script:domain
  try{$p=Invoke-WebRequest -Uri $url -TimeoutSec 7 -MaximumRedirection 3}
  catch{if([int]$_.Exception.Response.StatusCode -in 403,429){throw 'STOP'};throw}
  if([string]$p.Content -match '(?i)<title>[^<]*(captcha|just a moment|проверка браузера)|anomaly-modal__title'){throw 'STOP'}
@@ -57,3 +58,4 @@ if($job.query){
  }
 }
 }catch{if($_.Exception.Message -eq 'STOP'){emit @{stop=1;domain=$script:domain}}else{emit @{error=$_.Exception.Message}}}
+

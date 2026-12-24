@@ -1,0 +1,11 @@
+<script>
+const originalFetch=window.fetch.bind(window)
+window.fetch=function(resource,options={}){
+  if(options.method==='POST' && new URL(resource,location.href).origin===location.origin){
+    const headers=new Headers(options.headers)
+    headers.set('X-CSRFToken',document.cookie.match(/(?:^|; )radar_csrf=([^;]+)/)?.[1]||'')
+    return originalFetch(resource,{...options,headers})
+  }
+  return originalFetch(resource,options)
+}
+</script>

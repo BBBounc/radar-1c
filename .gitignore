@@ -1,8 +1,17 @@
+web_lib/
+.venv/
 *.sqlite*
+*.db
 *.csv
 *.session*
+*.exe
+*.zip
 *.log
 .env*
+*.pem
+*.key
+*secret*.json
 tg_lib/
 __pycache__/
+*.pyc
 backup*/
