@@ -1,0 +1,54 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Заказы 1С · Радар</title><link rel="stylesheet" href="/bootstrap.min.css"><link rel="stylesheet" href="/style.css"><style>
+.hero{border-radius:19px;padding:24px 30px;position:relative;overflow:hidden}.hero:after{content:'';position:absolute;width:420px;height:420px;right:-60px;top:-155px;background:repeating-radial-gradient(circle,#ffffff23 0 1px,transparent 2px 32px);pointer-events:none}.metric{font-size:29px;font-weight:650;line-height:1.35}.hero small{color:#d8dcf4}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.mini{font-size:13px;font-weight:550;color:#566381;border:1px solid #dfe4f0;border-radius:20px;padding:7px 13px;background:white}.mini.active{background:#242d51;color:white;border-color:#242d51}.tag{color:#5244ce;background:#efedff;border-radius:8px;padding:5px 10px;font-weight:600;font-size:12px}.listing{padding:21px 24px;overflow-wrap:anywhere;transition:border-color .15s}.listing:hover{border-color:#b9b1ff}.title{font-size:18px;font-weight:650;line-height:1.38;color:#192342}.title:hover{color:#5546d3}.money{color:#087553;font-weight:650;white-space:nowrap}.meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:#586886}.listing p{color:#52617d;max-width:90ch;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:14px}.listing p.full{display:block}.listing footer a,.listing footer button{font-weight:600;font-size:13px;color:#5645cf;background:none;border:0;padding:0}.listing footer{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:12px}.source{font-size:13px;font-weight:600}.health{font-size:12px;font-weight:500;line-height:1.5}.health i{display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#20b489}.health i.err{background:#e4922c}.tools{display:grid;grid-template-columns:1fr minmax(150px,210px);gap:10px}.note{font-size:13px;line-height:1.55;color:#66728b}.right{position:sticky;top:20px}.right summary{font-weight:650}.right summary::marker{color:#7a6bef}#scan{min-width:166px}@media(max-width:650px){.hero,.listing{padding:16px}.metric{font-size:21px}.hero small{font-size:12px}.stats{gap:9px}.tools{grid-template-columns:1fr}.meta{gap:7px}.title{font-size:16px}}</style></head>
+<body><nav class="rail"><a class="brand" href="/"><svg width="38" height="38" viewBox="0 0 40 40"><rect width="40" height="40" rx="13" fill="#6d5bff"/><g stroke="white" fill="none" stroke-width="2"><circle cx="20" cy="20" r="13"/><circle cx="20" cy="20" r="7"/><path d="M20 20L30 10"/></g><circle cx="20" cy="20" r="3" fill="#71f3c9"/></svg>Радар <small>1С</small></a><div class="railcaption">РАБОЧЕЕ МЕСТО</div><div class="pages"><a  href="/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V4h10v17M15 10h5v11M8 8h3m-3 4h3m-3 4h3"/></svg>Организации</a><a aria-current="page" href="/jobs"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4h8v3M2 12q10 5 20 0M12 13v3"/></svg>Заказы 1С</a><a  href="/telegram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 18-7-4 18-7-6 7-8-9 6z"/></svg>Telegram</a></div><div class="footnote"><i></i> Локальная база<br><small>SQLite · на этом ПК</small></div></nav><main class="container-xl pb-5">
+<header class="d-flex flex-wrap gap-3 justify-content-between align-items-center mb-4"><h1>Заказы 1С</h1><div class="d-flex gap-2"><a class="btn btn-light" href="/orders.csv" download="Заказы 1С.csv">↓ CSV</a><button id="scan" class="btn btn-primary" disabled>Найти заказы</button></div></header>
+<section class="hero mb-4"><div class="stats"><div><small>За последние 24 ч</small><div class="metric" id="amount">—</div></div><div><small>С бюджетом</small><div class="metric" id="paid">—</div></div><div><small>Проверено записей</small><div class="metric" id="seen">—</div></div></div></section>
+<div class="row g-4"><section class="col-xl-8"><div class="tools"><input type="search" class="form-control" placeholder="Поиск по названию и описанию" id="query" aria-label="Поиск"><select class="form-select" id="source" aria-label="Источник"><option value="">Все источники</option></select></div>
+<div class="d-flex flex-wrap gap-2 my-3" id="filters"></div><div id="list" class="d-grid gap-3"></div></section>
+<aside class="col-xl-4"><div class="right"><div class="box p-3 mb-3"><h2 class="fs-6">Ручной поиск</h2><p class="note mt-2 mb-1" id="status">Загрузка базы…</p><p class="note mb-0" id="timer"></p></div><details class="box p-3" open><summary>Источники <span class="muted" id="health"></span></summary><div id="feeds"></div></details><p class="note mt-3">Для каналов показана дата поста. Сам заказ может быть старше. Перед откликом проверьте дату и статус у заказчика. CSV включает всю ленту за сутки.</p></div></aside></div></main>
+<script>
+const $=id=>document.getElementById(id)
+let filter='Все',data,key='',offset=0
+const fmt=t=>new Date(t).toLocaleString('ru',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})
+function label(x){return x.src.replace(' · канал','')}
+function update(){
+ if(!data)return
+ const now=Date.now()+offset,left=Math.max(0,Math.ceil((data.last+300000-now)/1000))
+ $('scan').disabled=data.busy||left>0;$('scan').textContent=data.busy?'Проверяем…':'Найти заказы'
+ $('timer').textContent=data.busy?'Загружаем открытые страницы…':left?'Следующий запуск через '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):'Один проход по кнопке. Без фонового поиска.'
+}
+function draw(){
+ if(!data)return
+ const now=Date.now()+offset,rows=data.rows.filter(x=>now-x.posted<86400000&&now>=x.posted)
+ const q=$('query').value.trim().toLowerCase(),sel=$('source').value
+ const k=JSON.stringify([rows,q,sel,filter,data.feeds,data.busy,data.last,data.issue])
+ if(k===key)return;key=k
+ $('amount').textContent=rows.length;$('paid').textContent=rows.filter(x=>/\d/.test(x.price)).length;$('seen').textContent=data.feeds.reduce((n,x)=>n+x.seen,0)
+ const options=[...new Set(rows.map(label))]
+ if(sel&&!options.includes(sel))options.push(sel)
+ $('source').replaceChildren(new Option('Все источники',''),...options.map(x=>new Option(x,x)));$('source').value=sel
+ const choices=rows.filter(x=>(!sel||label(x)===sel)&&(x.title+' '+x.description).toLowerCase().includes(q))
+ $('filters').replaceChildren()
+ for(const f of ['Все','Печатные формы','Отчёты','СКД','Доработки','Расширения','Обработки']){
+ const b=document.createElement('button');b.className='mini'+(filter===f?' active':'');b.textContent=f+' · '+choices.filter(x=>f==='Все'||x.kind===f).length;b.onclick=()=>{filter=f;draw()};$('filters').append(b)}
+ $('list').replaceChildren()
+ for(const x of choices.filter(x=>filter==='Все'||x.kind===filter)){
+ const card=document.createElement('article');card.className='box listing'
+ card.innerHTML='<div class="d-flex align-items-center flex-wrap gap-2 justify-content-between mb-2"><span class="tag"></span><span class="money"></span></div><a class="title" target="_blank" rel="noopener noreferrer"></a><p class="my-2"></p><div class="meta mt-2"><b></b><span></span></div><footer></footer>'
+ const el=s=>card.querySelector(s)
+ el('.tag').textContent=x.kind;el('.money').textContent=x.price||'Бюджет не указан';el('.title').textContent=x.title;el('.title').href=x.url
+ const desc=x.description===x.title?'':x.description;el('p').textContent=desc;el('p').hidden=!desc
+ el('b').textContent=label(x);el('.meta span').textContent=(x.postlink||x.src.startsWith('@')?'Пост от ':'Опубликовано ')+fmt(x.posted)
+ function link(url,name){const a=document.createElement('a');a.textContent=name;a.href=url;a.target='_blank';a.rel='noopener noreferrer';el('footer').append(a)}
+ link(x.url,'Открыть заказ ↗');if(x.postlink)link(x.postlink,'Пост в Telegram ↗')
+ if(desc.length>125){let b=document.createElement('button');b.textContent='Подробнее';b.onclick=()=>{b.textContent=el('p').classList.toggle('full')?'Свернуть':'Подробнее'};el('footer').append(b)}
+ $('list').append(card)}
+ if(!$('list').children.length)$('list').innerHTML='<div class="box p-5 text-center"><b>'+(rows.length?'По фильтрам ничего не найдено':'За последние сутки совпадений пока нет')+'</b><p class="muted mt-2">Измените фильтры или запустите поиск вручную.</p></div>'
+ $('status').textContent=data.issue||(data.last?'Последний запуск · '+fmt(data.last):'Доступны сохранённые результаты.')
+ $('health').textContent=data.feeds.filter(x=>!x.error).length+' / '+data.feeds.length
+ $('feeds').replaceChildren()
+ for(const f of data.feeds){let d=document.createElement('div');d.className='border-top pt-2 mt-2 health';d.innerHTML='<i></i><span class="source"></span><div class="muted ms-3"></div>';d.querySelector('span').textContent=f.src;if(f.error)d.querySelector('i').className='err';d.lastChild.textContent=(f.error||'Записей: '+f.seen)+' · '+fmt(f.stamp);$('feeds').append(d)}
+}
+async function load(){try{data=await(await fetch('/orders')).json();offset=data.now-Date.now();draw();update()}catch{$('status').textContent='Нет связи с локальной базой'}}
+$('scan').onclick=async()=>{$('scan').disabled=true;await fetch('/rescan',{method:'POST',headers:{'X-Radar':'1'}});load()};$('query').oninput=draw;$('source').onchange=draw;load();setInterval(()=>{update();draw()},1000);setInterval(()=>{if(!document.hidden)load()},5000)
+</script></body></html>

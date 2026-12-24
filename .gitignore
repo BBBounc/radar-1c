@@ -1,0 +1,8 @@
+*.sqlite*
+*.csv
+*.session*
+*.log
+.env*
+tg_lib/
+__pycache__/
+backup*/
